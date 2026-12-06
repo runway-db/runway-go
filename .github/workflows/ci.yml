@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - uses: jdx/mise-action@v3
+      - uses: jdx/mise-action@v5
       - run: mise run lint
 
   test:
@@ -21,5 +21,5 @@ jobs:
       RUNWAY_TEST_REQUIRE_POSTGRES: "1"
     steps:
       - uses: actions/checkout@v5
-      - uses: jdx/mise-action@v3 # installs the Go version pinned in mise.toml
+      - uses: jdx/mise-action@v5 # installs the Go version pinned in mise.toml
       - run: go test -race -count=1 ./...
