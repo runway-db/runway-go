@@ -1,0 +1,32 @@
+{
+  "steps": [
+    {
+      "sql": "BEGIN",
+      "source": {
+        "file": "changes/b/deploy.sql",
+        "line": 1
+      }
+    },
+    {
+      "sql": "CREATE TABLE b (x INTEGER)",
+      "source": {
+        "file": "changes/b/deploy.sql",
+        "line": 2
+      }
+    },
+    {
+      "sql": "INSERT INTO b VALUES (1)",
+      "source": {
+        "file": "changes/b/deploy.sql",
+        "line": 3
+      }
+    },
+    {
+      "sql": "COMMIT",
+      "source": {
+        "file": "changes/b/deploy.sql",
+        "line": 4
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "steps": [
+    {
+      "sql": "DROP TABLE c",
+      "source": {
+        "file": "changes/c/revert.sql",
+        "line": 1
+      }
+    }
+  ]
+}

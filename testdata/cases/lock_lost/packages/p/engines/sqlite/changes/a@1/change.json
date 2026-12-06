@@ -1,0 +1,12 @@
+{
+  "name": "a",
+  "revision": 1,
+  "hash": "5ede71b1f4f24e816c5f9d473d68e46fc452c4958e945f98ac8ea783d85d6581",
+  "revert_hash": "fc31c385f3626269ef2dabcddc164f5fe8aac22e6aa2128bec2adb604f3c466d",
+  "requires": [
+    {
+      "name": "steal",
+      "revision": 1
+    }
+  ]
+}

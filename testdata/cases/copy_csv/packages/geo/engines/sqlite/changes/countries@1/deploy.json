@@ -1,0 +1,45 @@
+{
+  "steps": [
+    {
+      "sql": "BEGIN",
+      "source": {
+        "file": "changes/countries/deploy.sql",
+        "line": 1
+      }
+    },
+    {
+      "sql": "CREATE TABLE countries (code TEXT PRIMARY KEY, name TEXT, note TEXT)",
+      "source": {
+        "file": "changes/countries/deploy.sql",
+        "line": 2
+      }
+    },
+    {
+      "copy": {
+        "table": "countries",
+        "columns": [
+          "code",
+          "name",
+          "note"
+        ],
+        "file": "data/countries.csv",
+        "format": "csv",
+        "header": true,
+        "delimiter": ",",
+        "quote": "\"",
+        "null": ""
+      },
+      "source": {
+        "file": "changes/countries/deploy.sql",
+        "line": 3
+      }
+    },
+    {
+      "sql": "COMMIT",
+      "source": {
+        "file": "changes/countries/deploy.sql",
+        "line": 4
+      }
+    }
+  ]
+}

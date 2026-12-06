@@ -1,0 +1,27 @@
+{
+  "engines": ["postgres", "sqlite"],
+  "runs": [
+    { "op": "sql", "sql": ["CREATE TABLE users (id INTEGER PRIMARY KEY)"] },
+    {
+      "op": "baseline",
+      "packages": ["core"],
+      "target": { "package": "core", "entry": { "type": "change", "name": "rename_id" } },
+      "options": { "dev_package_policy": "allow" },
+      "expect": { "error": "VerifyFailed", "history": [] }
+    },
+    { "op": "sql", "sql": ["ALTER TABLE users RENAME COLUMN id TO user_id"] },
+    {
+      "op": "baseline",
+      "packages": ["core"],
+      "target": { "package": "core", "entry": { "type": "change", "name": "rename_id" } },
+      "options": { "dev_package_policy": "allow" },
+      "expect": {
+        "result": "ok",
+        "history": [
+          { "package": "core", "name": "create_users", "revision": 1, "type": "change", "status": "success", "baseline": true },
+          { "package": "core", "name": "rename_id", "revision": 1, "type": "change", "status": "success", "baseline": true }
+        ]
+      }
+    }
+  ]
+}

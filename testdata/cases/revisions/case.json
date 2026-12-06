@@ -1,0 +1,87 @@
+{
+  "engines": [
+    "postgres",
+    "sqlite"
+  ],
+  "runs": [
+    {
+      "op": "apply",
+      "packages": [
+        "core"
+      ],
+      "expect": {
+        "result": "ok"
+      }
+    },
+    {
+      "op": "apply",
+      "packages": [
+        "core-next"
+      ],
+      "expect": {
+        "result": "ok",
+        "history": [
+          {
+            "package": "core",
+            "name": "create_users",
+            "revision": 1,
+            "type": "change",
+            "status": "success"
+          },
+          {
+            "package": "core",
+            "name": "v1.0",
+            "revision": 0,
+            "type": "plan",
+            "status": "success"
+          },
+          {
+            "package": "core",
+            "name": "create_users",
+            "revision": 2,
+            "type": "change",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "op": "revert",
+      "packages": [
+        "core-next"
+      ],
+      "package": "core",
+      "target": {
+        "type": "plan",
+        "name": "v1.0"
+      },
+      "expect": {
+        "result": "ok",
+        "history": [
+          {
+            "package": "core",
+            "name": "create_users",
+            "revision": 1,
+            "type": "change",
+            "status": "success"
+          },
+          {
+            "package": "core",
+            "name": "v1.0",
+            "revision": 0,
+            "type": "plan",
+            "status": "success"
+          },
+          {
+            "package": "core",
+            "name": "create_users",
+            "revision": 2,
+            "type": "change",
+            "status": "success",
+            "reverted": true
+          }
+        ]
+      }
+    }
+  ]
+}

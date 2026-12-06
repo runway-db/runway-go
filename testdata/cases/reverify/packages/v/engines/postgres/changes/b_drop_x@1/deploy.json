@@ -1,0 +1,11 @@
+{
+  "steps": [
+    {
+      "sql": "ALTER TABLE t DROP COLUMN x",
+      "source": {
+        "file": "changes/b_drop_x/deploy.sql",
+        "line": 1
+      }
+    }
+  ]
+}

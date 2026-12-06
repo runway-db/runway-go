@@ -1,0 +1,213 @@
+{
+  "engines": [
+    "postgres",
+    "sqlite"
+  ],
+  "runs": [
+    {
+      "op": "apply",
+      "packages": [
+        "core",
+        "app"
+      ],
+      "target": {
+        "package": "core",
+        "entry": {
+          "type": "change",
+          "name": "create_users",
+          "revision": 1
+        }
+      },
+      "expect": {
+        "result": "ok",
+        "history": [
+          {
+            "package": "core",
+            "name": "create_users",
+            "revision": 1,
+            "type": "change",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "op": "apply",
+      "packages": [
+        "core",
+        "app"
+      ],
+      "target": {
+        "package": "core",
+        "entry": {
+          "type": "plan",
+          "name": "v1.0"
+        }
+      },
+      "expect": {
+        "result": "ok",
+        "history": [
+          {
+            "package": "core",
+            "name": "create_users",
+            "revision": 1,
+            "type": "change",
+            "status": "success"
+          },
+          {
+            "package": "core",
+            "name": "countries",
+            "revision": 1,
+            "type": "change",
+            "status": "success"
+          },
+          {
+            "package": "core",
+            "name": "v1.0",
+            "revision": 0,
+            "type": "plan",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "op": "apply",
+      "packages": [
+        "core",
+        "app"
+      ],
+      "target": {
+        "package": "app",
+        "entry": {
+          "type": "change",
+          "name": "nope",
+          "revision": 1
+        }
+      },
+      "expect": {
+        "error": "TargetNotFound",
+        "history": [
+          {
+            "package": "core",
+            "name": "create_users",
+            "revision": 1,
+            "type": "change",
+            "status": "success"
+          },
+          {
+            "package": "core",
+            "name": "countries",
+            "revision": 1,
+            "type": "change",
+            "status": "success"
+          },
+          {
+            "package": "core",
+            "name": "v1.0",
+            "revision": 0,
+            "type": "plan",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "op": "apply",
+      "packages": [
+        "alpha",
+        "core",
+        "app"
+      ],
+      "target": {
+        "package": "app",
+        "entry": {
+          "type": "change",
+          "name": "create_posts",
+          "revision": 1
+        }
+      },
+      "expect": {
+        "result": "ok",
+        "history": [
+          {
+            "package": "core",
+            "name": "create_users",
+            "revision": 1,
+            "type": "change",
+            "status": "success"
+          },
+          {
+            "package": "core",
+            "name": "countries",
+            "revision": 1,
+            "type": "change",
+            "status": "success"
+          },
+          {
+            "package": "core",
+            "name": "v1.0",
+            "revision": 0,
+            "type": "plan",
+            "status": "success"
+          },
+          {
+            "package": "app",
+            "name": "create_posts",
+            "revision": 1,
+            "type": "change",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "op": "apply",
+      "packages": [
+        "alpha",
+        "core",
+        "app"
+      ],
+      "expect": {
+        "result": "ok",
+        "history": [
+          {
+            "package": "core",
+            "name": "create_users",
+            "revision": 1,
+            "type": "change",
+            "status": "success"
+          },
+          {
+            "package": "core",
+            "name": "countries",
+            "revision": 1,
+            "type": "change",
+            "status": "success"
+          },
+          {
+            "package": "core",
+            "name": "v1.0",
+            "revision": 0,
+            "type": "plan",
+            "status": "success"
+          },
+          {
+            "package": "app",
+            "name": "create_posts",
+            "revision": 1,
+            "type": "change",
+            "status": "success"
+          },
+          {
+            "package": "alpha",
+            "name": "alpha_table",
+            "revision": 1,
+            "type": "change",
+            "status": "success"
+          }
+        ]
+      }
+    }
+  ]
+}

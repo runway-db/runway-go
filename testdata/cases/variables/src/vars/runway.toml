@@ -1,0 +1,5 @@
+name = "vars"
+engines = ["postgres", "sqlite"]
+
+[vars]
+greeting = "it's the default"

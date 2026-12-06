@@ -1,0 +1,166 @@
+{
+  "engines": [
+    "postgres",
+    "sqlite"
+  ],
+  "runs": [
+    {
+      "op": "sql",
+      "sql": [
+        "CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT NOT NULL)",
+        "CREATE TABLE countries (code TEXT PRIMARY KEY, name TEXT, note TEXT)"
+      ]
+    },
+    {
+      "op": "baseline",
+      "packages": [
+        "core",
+        "app"
+      ],
+      "target": {
+        "package": "core",
+        "entry": {
+          "type": "change",
+          "name": "create_users",
+          "revision": 1
+        }
+      },
+      "expect": {
+        "result": "ok",
+        "history": [
+          {
+            "package": "core",
+            "name": "create_users",
+            "revision": 1,
+            "type": "change",
+            "status": "success",
+            "baseline": true
+          }
+        ]
+      }
+    },
+    {
+      "op": "baseline",
+      "packages": [
+        "core",
+        "app"
+      ],
+      "target": {
+        "package": "core",
+        "entry": {
+          "type": "plan",
+          "name": "v1.0"
+        }
+      },
+      "expect": {
+        "result": "ok",
+        "history": [
+          {
+            "package": "core",
+            "name": "create_users",
+            "revision": 1,
+            "type": "change",
+            "status": "success",
+            "baseline": true
+          },
+          {
+            "package": "core",
+            "name": "countries",
+            "revision": 1,
+            "type": "change",
+            "status": "success",
+            "baseline": true
+          },
+          {
+            "package": "core",
+            "name": "v1.0",
+            "revision": 0,
+            "type": "plan",
+            "status": "success",
+            "baseline": true
+          }
+        ],
+        "checks": [
+          {
+            "sql": "SELECT CAST(count(*) AS TEXT) FROM countries",
+            "want": "0"
+          }
+        ]
+      }
+    },
+    {
+      "op": "apply",
+      "packages": [
+        "core-next"
+      ],
+      "expect": {
+        "result": "ok",
+        "history": [
+          {
+            "package": "core",
+            "name": "create_users",
+            "revision": 1,
+            "type": "change",
+            "status": "success",
+            "baseline": true
+          },
+          {
+            "package": "core",
+            "name": "countries",
+            "revision": 1,
+            "type": "change",
+            "status": "success",
+            "baseline": true
+          },
+          {
+            "package": "core",
+            "name": "v1.0",
+            "revision": 0,
+            "type": "plan",
+            "status": "success",
+            "baseline": true
+          },
+          {
+            "package": "core",
+            "name": "add_email",
+            "revision": 1,
+            "type": "change",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "op": "revert",
+      "packages": [
+        "core-next"
+      ],
+      "package": "core",
+      "target": {
+        "type": "plan",
+        "name": "v1.0"
+      },
+      "expect": {
+        "result": "ok"
+      }
+    },
+    {
+      "op": "baseline",
+      "packages": [
+        "core",
+        "app"
+      ],
+      "target": {
+        "package": "core",
+        "entry": {
+          "type": "change",
+          "name": "nope",
+          "revision": 1
+        }
+      },
+      "expect": {
+        "error": "TargetNotFound"
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "engines": [
+    "postgres",
+    "sqlite"
+  ],
+  "runs": [
+    {
+      "op": "apply",
+      "packages": [
+        "core-next"
+      ],
+      "expect": {
+        "result": "ok"
+      }
+    },
+    {
+      "op": "apply",
+      "packages": [
+        "core"
+      ],
+      "expect": {
+        "error": "DatabaseAhead"
+      }
+    }
+  ]
+}

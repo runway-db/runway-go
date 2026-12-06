@@ -1,0 +1,11 @@
+{
+  "steps": [
+    {
+      "sql": "SELECT email FROM users WHERE 1 = 0",
+      "source": {
+        "file": "changes/add_email/verify.sql",
+        "line": 1
+      }
+    }
+  ]
+}

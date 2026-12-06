@@ -1,0 +1,17 @@
+{
+  "steps": [
+    {
+      "sql": [
+        "DROP TABLE ",
+        {
+          "var": "table",
+          "quote": "identifier"
+        }
+      ],
+      "source": {
+        "file": "changes/make/revert.sql",
+        "line": 1
+      }
+    }
+  ]
+}

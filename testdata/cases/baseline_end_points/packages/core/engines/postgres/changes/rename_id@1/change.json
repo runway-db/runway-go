@@ -1,0 +1,12 @@
+{
+  "name": "rename_id",
+  "revision": 1,
+  "hash": "993c10e73ddff9a88016a00e0d4a76caeda460a0deef418476dfe51baecc8025",
+  "revert_hash": "e0c77e0c96311d86c3289cf9948cf4acd497a0edc8fb0d884e68a4ae9fd9a3a2",
+  "requires": [
+    {
+      "name": "create_users",
+      "revision": 1
+    }
+  ]
+}

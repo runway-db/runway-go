@@ -1,0 +1,17 @@
+{
+  "format": 2,
+  "name": "other",
+  "release": false,
+  "engines": [
+    "postgres",
+    "sqlite"
+  ],
+  "dependencies": [],
+  "vars": [
+    {
+      "name": "never_set",
+      "default": null
+    }
+  ],
+  "runway_version": "0.1.0"
+}

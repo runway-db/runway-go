@@ -1,0 +1,26 @@
+{
+  "format": 2,
+  "name": "app",
+  "release": false,
+  "engines": [
+    "postgres",
+    "sqlite"
+  ],
+  "dependencies": [
+    {
+      "name": "core",
+      "requires": [
+        {
+          "type": "change",
+          "name": "create_users"
+        },
+        {
+          "type": "plan",
+          "name": "v1.0"
+        }
+      ]
+    }
+  ],
+  "vars": [],
+  "runway_version": "0.1.0"
+}

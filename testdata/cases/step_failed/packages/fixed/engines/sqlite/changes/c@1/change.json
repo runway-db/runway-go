@@ -1,0 +1,12 @@
+{
+  "name": "c",
+  "revision": 1,
+  "hash": "92e69f9eb0d12ac1a3991dccd61781c97b04a33093ffcdd4e694a73ff0c24eb4",
+  "revert_hash": "fbd912e490430685f880ca3ac14bc9c3575416ad72adab9d39a4bea7abfa7388",
+  "requires": [
+    {
+      "name": "b",
+      "revision": 1
+    }
+  ]
+}

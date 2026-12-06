@@ -1,0 +1,16 @@
+{
+  "engines": [
+    "sqlite"
+  ],
+  "runs": [
+    {
+      "op": "apply",
+      "packages": [
+        "pg-only"
+      ],
+      "expect": {
+        "error": "EngineNotInPackage"
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "steps": [
+    {
+      "sql": "DELETE FROM _runway_lock",
+      "source": {
+        "file": "changes/steal/deploy.sql",
+        "line": 1
+      }
+    }
+  ]
+}

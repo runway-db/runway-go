@@ -1,0 +1,11 @@
+{
+  "steps": [
+    {
+      "sql": "SELECT user_id FROM users WHERE 1 = 0",
+      "source": {
+        "file": "changes/rename_id/verify.sql",
+        "line": 1
+      }
+    }
+  ]
+}

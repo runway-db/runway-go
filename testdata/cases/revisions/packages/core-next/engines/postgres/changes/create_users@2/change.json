@@ -1,0 +1,12 @@
+{
+  "name": "create_users",
+  "revision": 2,
+  "hash": "0b3231a8e6d18394a6c8b13097bb60a52c50917933126b145a6ae00efb583dac",
+  "revert_hash": "6d57a11b0a5951a834cca3977e93c3711b8a5531476e8f3672dcd0ae642063a4",
+  "requires": [
+    {
+      "name": "create_users",
+      "revision": 1
+    }
+  ]
+}

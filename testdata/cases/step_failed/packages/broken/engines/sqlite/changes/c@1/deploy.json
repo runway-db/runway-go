@@ -1,0 +1,11 @@
+{
+  "steps": [
+    {
+      "sql": "CREATE TABLE c (x INTEGER)",
+      "source": {
+        "file": "changes/c/deploy.sql",
+        "line": 1
+      }
+    }
+  ]
+}

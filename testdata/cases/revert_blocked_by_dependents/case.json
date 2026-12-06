@@ -1,0 +1,85 @@
+{
+  "engines": [
+    "postgres",
+    "sqlite"
+  ],
+  "runs": [
+    {
+      "op": "apply",
+      "packages": [
+        "core",
+        "app"
+      ],
+      "expect": {
+        "result": "ok"
+      }
+    },
+    {
+      "op": "revert",
+      "packages": [
+        "core",
+        "app"
+      ],
+      "package": "core",
+      "expect": {
+        "error": "RevertBlockedByDependents"
+      }
+    },
+    {
+      "op": "revert",
+      "packages": [
+        "core",
+        "app"
+      ],
+      "package": "app",
+      "expect": {
+        "result": "ok"
+      }
+    },
+    {
+      "op": "revert",
+      "packages": [
+        "core",
+        "app"
+      ],
+      "package": "core",
+      "expect": {
+        "result": "ok",
+        "history": [
+          {
+            "package": "core",
+            "name": "create_users",
+            "revision": 1,
+            "type": "change",
+            "status": "success",
+            "reverted": true
+          },
+          {
+            "package": "core",
+            "name": "countries",
+            "revision": 1,
+            "type": "change",
+            "status": "success",
+            "reverted": true
+          },
+          {
+            "package": "core",
+            "name": "v1.0",
+            "revision": 0,
+            "type": "plan",
+            "status": "success",
+            "reverted": true
+          },
+          {
+            "package": "app",
+            "name": "create_posts",
+            "revision": 1,
+            "type": "change",
+            "status": "success",
+            "reverted": true
+          }
+        ]
+      }
+    }
+  ]
+}

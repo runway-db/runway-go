@@ -1,0 +1,39 @@
+{
+  "engines": [
+    "postgres",
+    "sqlite"
+  ],
+  "runs": [
+    {
+      "op": "apply",
+      "packages": [
+        "geo"
+      ],
+      "expect": {
+        "result": "ok",
+        "checks": [
+          {
+            "sql": "SELECT CASE WHEN note IS NULL THEN 'NULL' ELSE '[' || note || ']' END FROM countries WHERE code = 'de'",
+            "want": "NULL"
+          },
+          {
+            "sql": "SELECT CASE WHEN note IS NULL THEN 'NULL' ELSE '[' || note || ']' END FROM countries WHERE code = 'fr'",
+            "want": "[]"
+          },
+          {
+            "sql": "SELECT name FROM countries WHERE code = 'us'",
+            "want": "United States, of America"
+          },
+          {
+            "sql": "SELECT note FROM countries WHERE code = 'us'",
+            "want": "two\nlines"
+          },
+          {
+            "sql": "SELECT CAST(count(*) AS TEXT) FROM countries",
+            "want": "3"
+          }
+        ]
+      }
+    }
+  ]
+}

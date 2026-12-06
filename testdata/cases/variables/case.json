@@ -1,0 +1,132 @@
+{
+  "engines": [
+    "postgres",
+    "sqlite"
+  ],
+  "runs": [
+    {
+      "op": "apply",
+      "packages": [
+        "vars"
+      ],
+      "options": {
+        "vars": {
+          "table": "t"
+        }
+      },
+      "expect": {
+        "error": "MissingVariable",
+        "history": []
+      }
+    },
+    {
+      "op": "apply",
+      "packages": [
+        "vars",
+        "other"
+      ],
+      "options": {
+        "vars": {
+          "table": "we\"ird",
+          "who": "o'brien"
+        }
+      },
+      "target": {
+        "package": "vars",
+        "entry": {
+          "type": "change",
+          "name": "make",
+          "revision": 1
+        }
+      },
+      "expect": {
+        "result": "ok",
+        "history": [
+          {
+            "package": "vars",
+            "name": "make",
+            "revision": 1,
+            "type": "change",
+            "status": "success"
+          }
+        ],
+        "checks": [
+          {
+            "sql": "SELECT CAST(count(*) AS TEXT) FROM \"we\"\"ird\" WHERE note = 'it''s the default'",
+            "want": "1"
+          },
+          {
+            "sql": "SELECT CAST(count(*) AS TEXT) FROM \"we\"\"ird\" WHERE note = 'o''brien'",
+            "want": "1"
+          }
+        ]
+      }
+    },
+    {
+      "op": "apply",
+      "packages": [
+        "vars",
+        "other"
+      ],
+      "options": {
+        "vars": {
+          "table": "we\"ird",
+          "who": "o'brien"
+        }
+      },
+      "expect": {
+        "error": "MissingVariable",
+        "history": [
+          {
+            "package": "vars",
+            "name": "make",
+            "revision": 1,
+            "type": "change",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "op": "revert",
+      "packages": [
+        "vars"
+      ],
+      "package": "vars",
+      "options": {
+        "vars": {
+          "table": "nope"
+        }
+      },
+      "expect": {
+        "error": "MissingVariable"
+      }
+    },
+    {
+      "op": "revert",
+      "packages": [
+        "vars"
+      ],
+      "package": "vars",
+      "options": {
+        "vars": {
+          "table": "we\"ird",
+          "who": "o'brien"
+        }
+      },
+      "expect": {
+        "result": "ok",
+        "history": [
+          {
+            "package": "vars",
+            "name": "make",
+            "revision": 1,
+            "type": "change",
+            "status": "success",
+            "reverted": true
+          }
+        ]
+      }
+    }
+  ]
+}

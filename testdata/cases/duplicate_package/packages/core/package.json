@@ -1,0 +1,12 @@
+{
+  "format": 2,
+  "name": "core",
+  "release": true,
+  "engines": [
+    "postgres",
+    "sqlite"
+  ],
+  "dependencies": [],
+  "vars": [],
+  "runway_version": "0.1.0"
+}

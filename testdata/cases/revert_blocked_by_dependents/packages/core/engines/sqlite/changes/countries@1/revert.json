@@ -1,0 +1,11 @@
+{
+  "steps": [
+    {
+      "sql": "DROP TABLE countries",
+      "source": {
+        "file": "changes/countries/revert.sql",
+        "line": 1
+      }
+    }
+  ]
+}

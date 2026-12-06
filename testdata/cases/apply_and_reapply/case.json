@@ -1,0 +1,123 @@
+{
+  "engines": [
+    "postgres",
+    "sqlite"
+  ],
+  "runs": [
+    {
+      "op": "apply",
+      "packages": [
+        "core"
+      ],
+      "expect": {
+        "result": "ok",
+        "history": [
+          {
+            "package": "core",
+            "name": "create_users",
+            "revision": 1,
+            "type": "change",
+            "status": "success"
+          },
+          {
+            "package": "core",
+            "name": "countries",
+            "revision": 1,
+            "type": "change",
+            "status": "success"
+          },
+          {
+            "package": "core",
+            "name": "v1.0",
+            "revision": 0,
+            "type": "plan",
+            "status": "success"
+          }
+        ],
+        "checks": [
+          {
+            "sql": "SELECT CAST(count(*) AS TEXT) FROM countries",
+            "want": "2"
+          }
+        ]
+      }
+    },
+    {
+      "op": "apply",
+      "packages": [
+        "core"
+      ],
+      "expect": {
+        "result": "ok",
+        "history": [
+          {
+            "package": "core",
+            "name": "create_users",
+            "revision": 1,
+            "type": "change",
+            "status": "success"
+          },
+          {
+            "package": "core",
+            "name": "countries",
+            "revision": 1,
+            "type": "change",
+            "status": "success"
+          },
+          {
+            "package": "core",
+            "name": "v1.0",
+            "revision": 0,
+            "type": "plan",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "op": "apply",
+      "packages": [
+        "core-next"
+      ],
+      "expect": {
+        "result": "ok",
+        "history": [
+          {
+            "package": "core",
+            "name": "create_users",
+            "revision": 1,
+            "type": "change",
+            "status": "success"
+          },
+          {
+            "package": "core",
+            "name": "countries",
+            "revision": 1,
+            "type": "change",
+            "status": "success"
+          },
+          {
+            "package": "core",
+            "name": "v1.0",
+            "revision": 0,
+            "type": "plan",
+            "status": "success"
+          },
+          {
+            "package": "core",
+            "name": "add_email",
+            "revision": 1,
+            "type": "change",
+            "status": "success"
+          }
+        ],
+        "checks": [
+          {
+            "sql": "SELECT CAST(count(email) AS TEXT) FROM users",
+            "want": "0"
+          }
+        ]
+      }
+    }
+  ]
+}

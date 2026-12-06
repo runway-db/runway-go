@@ -1,0 +1,12 @@
+{
+  "name": "add_email",
+  "revision": 1,
+  "hash": "dc8015e7c212baea04489e508c3880cb78b4f6e771ef07079277c48b6aaed5cd",
+  "revert_hash": "6d57a11b0a5951a834cca3977e93c3711b8a5531476e8f3672dcd0ae642063a4",
+  "requires": [
+    {
+      "name": "countries",
+      "revision": 1
+    }
+  ]
+}

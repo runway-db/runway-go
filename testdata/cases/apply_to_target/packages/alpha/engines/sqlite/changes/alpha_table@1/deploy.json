@@ -1,0 +1,11 @@
+{
+  "steps": [
+    {
+      "sql": "CREATE TABLE alpha (x INTEGER)",
+      "source": {
+        "file": "changes/alpha_table/deploy.sql",
+        "line": 1
+      }
+    }
+  ]
+}

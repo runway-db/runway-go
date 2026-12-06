@@ -1,0 +1,85 @@
+{
+  "engines": [
+    "postgres",
+    "sqlite"
+  ],
+  "runs": [
+    {
+      "op": "apply",
+      "packages": [
+        "broken"
+      ],
+      "expect": {
+        "error": "StepFailed",
+        "history": [
+          {
+            "package": "broken",
+            "name": "a",
+            "revision": 1,
+            "type": "change",
+            "status": "success"
+          },
+          {
+            "package": "broken",
+            "name": "b",
+            "revision": 1,
+            "type": "change",
+            "status": "failed"
+          },
+          {
+            "package": "broken",
+            "name": "c",
+            "revision": 1,
+            "type": "change",
+            "status": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "op": "apply",
+      "packages": [
+        "fixed"
+      ],
+      "expect": {
+        "result": "ok",
+        "history": [
+          {
+            "package": "broken",
+            "name": "a",
+            "revision": 1,
+            "type": "change",
+            "status": "success"
+          },
+          {
+            "package": "broken",
+            "name": "b",
+            "revision": 1,
+            "type": "change",
+            "status": "failed"
+          },
+          {
+            "package": "broken",
+            "name": "b",
+            "revision": 1,
+            "type": "change",
+            "status": "success"
+          },
+          {
+            "package": "broken",
+            "name": "c",
+            "revision": 1,
+            "type": "change",
+            "status": "success"
+          }
+        ],
+        "checks": [
+          {
+            "sql": "SELECT CAST(count(*) AS TEXT) FROM b",
+            "want": "1"
+          }
+        ]
+      }
+    }
+  ]
+}

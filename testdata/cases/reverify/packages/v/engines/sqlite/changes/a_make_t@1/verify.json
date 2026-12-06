@@ -1,0 +1,11 @@
+{
+  "steps": [
+    {
+      "sql": "SELECT x FROM t WHERE 1 = 0",
+      "source": {
+        "file": "changes/a_make_t/verify.sql",
+        "line": 1
+      }
+    }
+  ]
+}

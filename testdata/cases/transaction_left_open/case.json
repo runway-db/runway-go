@@ -1,0 +1,26 @@
+{
+  "engines": [
+    "postgres",
+    "sqlite"
+  ],
+  "runs": [
+    {
+      "op": "apply",
+      "packages": [
+        "leaky"
+      ],
+      "expect": {
+        "error": "TransactionLeftOpen",
+        "history": [
+          {
+            "package": "leaky",
+            "name": "leak",
+            "revision": 1,
+            "type": "change",
+            "status": "failed"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "engines": [
+    "postgres",
+    "sqlite"
+  ],
+  "runs": [
+    {
+      "op": "apply",
+      "packages": [
+        "p"
+      ],
+      "expect": {
+        "result": "ok"
+      }
+    },
+    {
+      "op": "revert",
+      "packages": [
+        "p"
+      ],
+      "package": "p",
+      "expect": {
+        "error": "NoRevertScript",
+        "history": [
+          {
+            "package": "p",
+            "name": "a",
+            "revision": 1,
+            "type": "change",
+            "status": "success"
+          },
+          {
+            "package": "p",
+            "name": "b",
+            "revision": 1,
+            "type": "change",
+            "status": "success"
+          },
+          {
+            "package": "p",
+            "name": "c",
+            "revision": 1,
+            "type": "change",
+            "status": "success"
+          }
+        ]
+      }
+    }
+  ]
+}

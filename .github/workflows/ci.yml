@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: jdx/mise-action@v3
+      - run: mise run lint
+
+  test:
+    runs-on: ubuntu-latest
+    env:
+      # The Postgres tests start postgres:18 with testcontainers (Docker is on
+      # the runner). Fail rather than skip if that doesn't work.
+      RUNWAY_TEST_REQUIRE_POSTGRES: "1"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: jdx/mise-action@v3 # installs the Go version pinned in mise.toml
+      - run: go test -race -count=1 ./...

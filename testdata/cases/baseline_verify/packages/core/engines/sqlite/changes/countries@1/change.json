@@ -1,0 +1,12 @@
+{
+  "name": "countries",
+  "revision": 1,
+  "hash": "419920db7e2e37125825f1271b66e16f7613e1b5ac1efb4e7bf373bb0fd59d64",
+  "revert_hash": "82abd54185eedcc197ef9d78a6417698022c6a1fb4951b634440770b44eb1fde",
+  "requires": [
+    {
+      "name": "create_users",
+      "revision": 1
+    }
+  ]
+}

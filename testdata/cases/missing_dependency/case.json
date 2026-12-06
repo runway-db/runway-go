@@ -1,0 +1,18 @@
+{
+  "engines": [
+    "postgres",
+    "sqlite"
+  ],
+  "runs": [
+    {
+      "op": "apply",
+      "packages": [
+        "app"
+      ],
+      "expect": {
+        "error": "MissingDependency",
+        "history": []
+      }
+    }
+  ]
+}

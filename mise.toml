@@ -1,0 +1,23 @@
+[tools]
+go = "1.26.5"
+
+[env]
+# testcontainers' reaper container can't start on Podman; tests remove their
+# own containers, so it's only a safety net for killed test runs.
+TESTCONTAINERS_RYUK_DISABLED = "true"
+
+[tasks.test]
+description = "Run all tests; Postgres tests start a postgres:18 container (or use RUNWAY_TEST_POSTGRES_URL)"
+run = "go test -count=1 ./..."
+
+[tasks."conformance:sync"]
+description = "Copy the shared conformance suite from ../runway/conformance/cases into testdata/cases"
+run = "rsync -a --delete ${RUNWAY_REPO:-../runway}/conformance/cases/ testdata/cases/"
+
+[tasks."conformance:check"]
+description = "Fail if testdata/cases has drifted from ../runway/conformance/cases"
+run = "diff -r ${RUNWAY_REPO:-../runway}/conformance/cases testdata/cases && echo 'testdata/cases matches the shared suite'"
+
+[tasks.lint]
+description = "gofmt and go vet"
+run = ["test -z \"$(gofmt -l .)\" || (gofmt -l . && exit 1)", "go vet ./..."]

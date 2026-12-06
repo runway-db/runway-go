@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "sql": "BEGIN",
+      "source": {
+        "file": "changes/countries/deploy.sql",
+        "line": 1
+      }
+    },
+    {
+      "sql": "CREATE TABLE countries (code TEXT PRIMARY KEY, name TEXT, note TEXT)",
+      "source": {
+        "file": "changes/countries/deploy.sql",
+        "line": 2
+      }
+    },
+    {
+      "sql": "INSERT INTO countries (code, name, note) VALUES ('de', 'Germany', NULL)",
+      "source": {
+        "file": "changes/countries/deploy.sql",
+        "line": 3
+      }
+    },
+    {
+      "sql": "INSERT INTO countries (code, name, note) VALUES ('fr', 'France', '')",
+      "source": {
+        "file": "changes/countries/deploy.sql",
+        "line": 4
+      }
+    },
+    {
+      "sql": "COMMIT",
+      "source": {
+        "file": "changes/countries/deploy.sql",
+        "line": 5
+      }
+    }
+  ]
+}

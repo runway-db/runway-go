@@ -1,0 +1,49 @@
+{
+  "engines": [
+    "postgres",
+    "sqlite"
+  ],
+  "runs": [
+    {
+      "op": "apply",
+      "packages": [
+        "v"
+      ],
+      "options": {
+        "verify_failure_policy": "error"
+      },
+      "expect": {
+        "error": "VerifyFailed",
+        "history": [
+          {
+            "package": "v",
+            "name": "a_make_t",
+            "revision": 1,
+            "type": "change",
+            "status": "success"
+          },
+          {
+            "package": "v",
+            "name": "b_drop_x",
+            "revision": 1,
+            "type": "change",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "op": "apply",
+      "packages": [
+        "v"
+      ],
+      "options": {
+        "verify_failure_policy": "warn"
+      },
+      "expect": {
+        "result": "ok",
+        "verify_failures": 1
+      }
+    }
+  ]
+}

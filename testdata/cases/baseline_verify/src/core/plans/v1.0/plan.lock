@@ -1,0 +1,22 @@
+format = 2
+name = "v1.0"
+
+[[engines.postgres]]
+name = "create_users"
+revision = 1
+hash = "c420397160c589cdbc1887cce8d32ae6e58c144cfe7914a97b410713388a01bd"
+
+[[engines.postgres]]
+name = "countries"
+revision = 1
+hash = "419920db7e2e37125825f1271b66e16f7613e1b5ac1efb4e7bf373bb0fd59d64"
+
+[[engines.sqlite]]
+name = "create_users"
+revision = 1
+hash = "c420397160c589cdbc1887cce8d32ae6e58c144cfe7914a97b410713388a01bd"
+
+[[engines.sqlite]]
+name = "countries"
+revision = 1
+hash = "419920db7e2e37125825f1271b66e16f7613e1b5ac1efb4e7bf373bb0fd59d64"

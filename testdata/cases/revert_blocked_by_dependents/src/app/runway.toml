@@ -1,0 +1,5 @@
+name = "app"
+engines = ["postgres", "sqlite"]
+
+[dependencies]
+core = { path = "../core" }

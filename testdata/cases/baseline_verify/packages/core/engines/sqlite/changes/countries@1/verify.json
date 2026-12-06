@@ -1,0 +1,11 @@
+{
+  "steps": [
+    {
+      "sql": "SELECT code, name, note FROM countries WHERE 1 = 0",
+      "source": {
+        "file": "changes/countries/verify.sql",
+        "line": 1
+      }
+    }
+  ]
+}

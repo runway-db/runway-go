@@ -1,0 +1,32 @@
+{
+  "engines": [
+    "postgres",
+    "sqlite"
+  ],
+  "runs": [
+    {
+      "op": "apply",
+      "packages": [
+        "core"
+      ],
+      "expect": {
+        "result": "ok"
+      }
+    },
+    {
+      "op": "sql",
+      "sql": [
+        "UPDATE _runway_history SET status = 'running' WHERE name = 'countries'"
+      ]
+    },
+    {
+      "op": "apply",
+      "packages": [
+        "core"
+      ],
+      "expect": {
+        "error": "ResolveRequired"
+      }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+BEGIN;
+CREATE TABLE b (x INTEGER);
+INSERT INTO no_such_table VALUES (1);
+COMMIT;

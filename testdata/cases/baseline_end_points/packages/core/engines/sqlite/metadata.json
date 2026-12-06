@@ -1,0 +1,22 @@
+{
+  "sequence": [
+    {
+      "type": "change",
+      "name": "create_users",
+      "revision": 1,
+      "released": false
+    },
+    {
+      "type": "change",
+      "name": "rename_id",
+      "revision": 1,
+      "released": false
+    }
+  ],
+  "verify_after": [
+    {
+      "name": "rename_id",
+      "revision": 1
+    }
+  ]
+}

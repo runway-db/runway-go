@@ -1,0 +1,25 @@
+{
+  "format": 2,
+  "name": "vars",
+  "release": false,
+  "engines": [
+    "postgres",
+    "sqlite"
+  ],
+  "dependencies": [],
+  "vars": [
+    {
+      "name": "greeting",
+      "default": "it's the default"
+    },
+    {
+      "name": "table",
+      "default": null
+    },
+    {
+      "name": "who",
+      "default": null
+    }
+  ],
+  "runway_version": "0.1.0"
+}

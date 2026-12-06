@@ -1,0 +1,12 @@
+format = 2
+name = "v1.0"
+
+[[engines.postgres]]
+name = "create_users"
+revision = 1
+hash = "c420397160c589cdbc1887cce8d32ae6e58c144cfe7914a97b410713388a01bd"
+
+[[engines.sqlite]]
+name = "create_users"
+revision = 1
+hash = "c420397160c589cdbc1887cce8d32ae6e58c144cfe7914a97b410713388a01bd"

@@ -1,0 +1,11 @@
+{
+  "steps": [
+    {
+      "sql": "ALTER TABLE users DROP COLUMN email",
+      "source": {
+        "file": "changes/create_users/revert.sql",
+        "line": 1
+      }
+    }
+  ]
+}

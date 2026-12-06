@@ -1,0 +1,18 @@
+{
+  "steps": [
+    {
+      "sql": "BEGIN",
+      "source": {
+        "file": "changes/leak/deploy.sql",
+        "line": 1
+      }
+    },
+    {
+      "sql": "CREATE TABLE leak (x INTEGER)",
+      "source": {
+        "file": "changes/leak/deploy.sql",
+        "line": 2
+      }
+    }
+  ]
+}

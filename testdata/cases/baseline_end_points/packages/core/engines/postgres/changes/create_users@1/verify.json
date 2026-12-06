@@ -1,0 +1,11 @@
+{
+  "steps": [
+    {
+      "sql": "SELECT id FROM users WHERE 1 = 0",
+      "source": {
+        "file": "changes/create_users/verify.sql",
+        "line": 1
+      }
+    }
+  ]
+}

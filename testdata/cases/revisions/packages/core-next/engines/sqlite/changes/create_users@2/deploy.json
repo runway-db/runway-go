@@ -1,0 +1,11 @@
+{
+  "steps": [
+    {
+      "sql": "ALTER TABLE users ADD COLUMN email TEXT",
+      "source": {
+        "file": "changes/create_users/deploy.sql",
+        "line": 1
+      }
+    }
+  ]
+}

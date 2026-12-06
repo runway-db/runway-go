@@ -1,0 +1,22 @@
+{
+  "sequence": [
+    {
+      "type": "change",
+      "name": "a_make_t",
+      "revision": 1,
+      "released": false
+    },
+    {
+      "type": "change",
+      "name": "b_drop_x",
+      "revision": 1,
+      "released": false
+    }
+  ],
+  "verify_after": [
+    {
+      "name": "a_make_t",
+      "revision": 1
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "steps": [
+    {
+      "sql": "SELECT 1",
+      "source": {
+        "file": "changes/b1/deploy.sql",
+        "line": 1
+      }
+    }
+  ]
+}

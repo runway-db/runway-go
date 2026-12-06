@@ -1,0 +1,5 @@
+name = "a"
+engines = ["postgres", "sqlite"]
+
+[dependencies]
+b = { path = "../b" }

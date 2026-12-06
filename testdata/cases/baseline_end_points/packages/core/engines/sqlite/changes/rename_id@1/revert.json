@@ -1,0 +1,25 @@
+{
+  "steps": [
+    {
+      "sql": "BEGIN",
+      "source": {
+        "file": "changes/rename_id/revert.sql",
+        "line": 1
+      }
+    },
+    {
+      "sql": "ALTER TABLE users RENAME COLUMN user_id TO id",
+      "source": {
+        "file": "changes/rename_id/revert.sql",
+        "line": 2
+      }
+    },
+    {
+      "sql": "COMMIT",
+      "source": {
+        "file": "changes/rename_id/revert.sql",
+        "line": 3
+      }
+    }
+  ]
+}

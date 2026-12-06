@@ -1,0 +1,48 @@
+{
+  "engines": [
+    "postgres",
+    "sqlite"
+  ],
+  "runs": [
+    {
+      "op": "apply",
+      "packages": [
+        "app",
+        "core"
+      ],
+      "expect": {
+        "result": "ok",
+        "history": [
+          {
+            "package": "core",
+            "name": "create_users",
+            "revision": 1,
+            "type": "change",
+            "status": "success"
+          },
+          {
+            "package": "core",
+            "name": "countries",
+            "revision": 1,
+            "type": "change",
+            "status": "success"
+          },
+          {
+            "package": "core",
+            "name": "v1.0",
+            "revision": 0,
+            "type": "plan",
+            "status": "success"
+          },
+          {
+            "package": "app",
+            "name": "create_posts",
+            "revision": 1,
+            "type": "change",
+            "status": "success"
+          }
+        ]
+      }
+    }
+  ]
+}

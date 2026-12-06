@@ -1,0 +1,27 @@
+{
+  "sequence": [
+    {
+      "type": "change",
+      "name": "create_users",
+      "revision": 1,
+      "released": true
+    },
+    {
+      "type": "change",
+      "name": "countries",
+      "revision": 1,
+      "released": true
+    },
+    {
+      "type": "plan",
+      "name": "v1.0",
+      "released": true
+    }
+  ],
+  "verify_after": [
+    {
+      "name": "countries",
+      "revision": 1
+    }
+  ]
+}

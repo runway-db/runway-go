@@ -1,0 +1,11 @@
+{
+  "steps": [
+    {
+      "sql": "DROP TABLE users",
+      "source": {
+        "file": "changes/create_users@1/revert.sql",
+        "line": 1
+      }
+    }
+  ]
+}

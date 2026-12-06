@@ -1,0 +1,19 @@
+{
+  "engines": [
+    "postgres",
+    "sqlite"
+  ],
+  "runs": [
+    {
+      "op": "apply",
+      "packages": [
+        "core",
+        "core-next"
+      ],
+      "expect": {
+        "error": "DuplicatePackage",
+        "history": []
+      }
+    }
+  ]
+}

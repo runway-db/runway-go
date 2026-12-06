@@ -1,0 +1,25 @@
+{
+  "steps": [
+    {
+      "sql": "BEGIN",
+      "source": {
+        "file": "changes/create_users/deploy.sql",
+        "line": 1
+      }
+    },
+    {
+      "sql": "CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT)",
+      "source": {
+        "file": "changes/create_users/deploy.sql",
+        "line": 2
+      }
+    },
+    {
+      "sql": "COMMIT",
+      "source": {
+        "file": "changes/create_users/deploy.sql",
+        "line": 3
+      }
+    }
+  ]
+}

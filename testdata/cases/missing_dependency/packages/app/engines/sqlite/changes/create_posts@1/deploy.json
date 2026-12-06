@@ -1,0 +1,11 @@
+{
+  "steps": [
+    {
+      "sql": "CREATE TABLE posts (id INTEGER PRIMARY KEY, user_id INTEGER REFERENCES users (id), body TEXT)",
+      "source": {
+        "file": "changes/create_posts/deploy.sql",
+        "line": 1
+      }
+    }
+  ]
+}

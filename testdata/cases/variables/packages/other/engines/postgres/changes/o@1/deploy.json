@@ -1,0 +1,17 @@
+{
+  "steps": [
+    {
+      "sql": [
+        "SELECT ",
+        {
+          "var": "never_set",
+          "quote": "literal"
+        }
+      ],
+      "source": {
+        "file": "changes/o/deploy.sql",
+        "line": 1
+      }
+    }
+  ]
+}

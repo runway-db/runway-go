@@ -1,0 +1,1 @@
+SELECT x FROM t WHERE 1 = 0;

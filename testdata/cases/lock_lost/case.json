@@ -1,0 +1,33 @@
+{
+  "engines": [
+    "postgres",
+    "sqlite"
+  ],
+  "runs": [
+    {
+      "op": "apply",
+      "packages": [
+        "p"
+      ],
+      "expect": {
+        "error": "LockLost",
+        "history": [
+          {
+            "package": "p",
+            "name": "steal",
+            "revision": 1,
+            "type": "change",
+            "status": "success"
+          },
+          {
+            "package": "p",
+            "name": "a",
+            "revision": 1,
+            "type": "change",
+            "status": "pending"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "format": 2,
+  "name": "app",
+  "release": false,
+  "engines": [
+    "postgres",
+    "sqlite"
+  ],
+  "dependencies": [
+    {
+      "name": "core",
+      "requires": [
+        {
+          "type": "change",
+          "name": "no_such_change"
+        }
+      ]
+    }
+  ],
+  "vars": [],
+  "runway_version": "0.1.0"
+}

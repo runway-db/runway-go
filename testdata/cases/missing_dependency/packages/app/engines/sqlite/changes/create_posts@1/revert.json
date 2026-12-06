@@ -1,0 +1,11 @@
+{
+  "steps": [
+    {
+      "sql": "DROP TABLE posts",
+      "source": {
+        "file": "changes/create_posts/revert.sql",
+        "line": 1
+      }
+    }
+  ]
+}
