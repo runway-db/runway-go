@@ -1,0 +1,11 @@
+{
+  "sequence": [
+    {
+      "type": "change",
+      "name": "create_users",
+      "revision": 1,
+      "released": false
+    }
+  ],
+  "verify_after": []
+}

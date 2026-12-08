@@ -16,6 +16,8 @@ var (
 	ErrDuplicatePackage          = errors.New("runway: duplicate package")
 	ErrMissingDependency         = errors.New("runway: missing dependency")
 	ErrUnknownChange             = errors.New("runway: unknown change")
+	ErrUntrackedDatabase         = errors.New("runway: untracked database")
+	ErrUnverifiedDeploy          = errors.New("runway: unverified deploy")
 	ErrRequirementNotMet         = errors.New("runway: requirement not met")
 	ErrDependencyCycle           = errors.New("runway: dependency cycle")
 	ErrLockHeld                  = errors.New("runway: lock held")
@@ -294,3 +296,40 @@ func (e *NoRevertScriptError) Error() string {
 	return fmt.Sprintf("runway: change %s in package %q has no revert script", e.Entry, e.Package)
 }
 func (e *NoRevertScriptError) Is(t error) bool { return t == ErrNoRevertScript }
+
+// UntrackedDatabaseError: history is empty, but the database already has
+// tables, and Options.AllowExistingTables is off.
+type UntrackedDatabaseError struct {
+	Tables []string // a few of them
+	More   int      // how many more there are
+}
+
+func (e *UntrackedDatabaseError) Error() string {
+	list := strings.Join(e.Tables, ", ")
+	if e.More > 0 {
+		list += fmt.Sprintf(" and %d more", e.More)
+	}
+	return fmt.Sprintf("runway: the database has tables (%s) but no Runway history; if another tool migrated it, "+
+		"baseline it instead, or set AllowExistingTables to apply anyway (every change would run)", list)
+}
+func (e *UntrackedDatabaseError) Is(t error) bool { return t == ErrUntrackedDatabase }
+
+// UnverifiedDeployError: a change deployed, its verify failed, and it
+// couldn't be reverted. Its history row is left 'running', so the next run
+// stops with ResolveRequired until it's resolved.
+type UnverifiedDeployError struct {
+	Package string
+	Change  EntryRef
+	Verify  error // the verify's failure (a *StepFailedError, usually)
+	Revert  error // the revert's failure; nil if there's no revert script
+}
+
+func (e *UnverifiedDeployError) Error() string {
+	why := "it has no revert script"
+	if e.Revert != nil {
+		why = "reverting it failed too: " + e.Revert.Error()
+	}
+	return fmt.Sprintf("runway: %s: change %s deployed, but its verify failed (%v), and %s; check the database, then run `runway resolve`",
+		e.Package, e.Change, e.Verify, why)
+}
+func (e *UnverifiedDeployError) Is(t error) bool { return t == ErrUnverifiedDeploy }

@@ -44,6 +44,7 @@ type Run struct {
 		VerifyFailurePolicy runway.VerifyFailurePolicy `json:"verify_failure_policy"`
 		Vars                map[string]string          `json:"vars"`
 		BaselineVerify      *bool                      `json:"baseline_verify"`
+		AllowExistingTables bool                       `json:"allow_existing_tables"`
 	} `json:"options"`
 	Expect Expect `json:"expect"`
 }
@@ -93,6 +94,8 @@ var Errors = map[string]error{
 	"TargetNotFound":            runway.ErrTargetNotFound,
 	"MissingVariable":           runway.ErrMissingVariable,
 	"UnknownChange":             runway.ErrUnknownChange,
+	"UntrackedDatabase":         runway.ErrUntrackedDatabase,
+	"UnverifiedDeploy":          runway.ErrUnverifiedDeploy,
 	"StepFailed":                runway.ErrStepFailed,
 	"TransactionLeftOpen":       runway.ErrTransactionLeftOpen,
 	"VerifyFailed":              runway.ErrVerifyFailed,
@@ -159,6 +162,7 @@ func runCase(t *testing.T, dir string, c Case, d runway.Driver) {
 			VerifyFailurePolicy: r.Options.VerifyFailurePolicy,
 			Vars:                r.Options.Vars,
 			SkipBaselineVerify:  r.Options.BaselineVerify != nil && !*r.Options.BaselineVerify,
+			AllowExistingTables: r.Options.AllowExistingTables,
 			Runner:              "runway-go/conformance",
 			Logger:              slog.New(slog.NewTextHandler(io.Discard, nil)),
 		})

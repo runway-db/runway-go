@@ -58,6 +58,13 @@ type Options struct {
 	Runner string
 	// VerifyStatementTimeout bounds each re-verify statement. Default 30 seconds.
 	VerifyStatementTimeout time.Duration
+	// AllowExistingTables lets Apply run on a database whose history is
+	// empty but which already has tables. Off by default, such a database
+	// fails with UntrackedDatabase: it was usually migrated by another tool
+	// and should be baselined (see Baseline), since applying would run every
+	// change again.
+	AllowExistingTables bool
+
 	// Logger receives warnings and progress. Default slog.Default().
 	Logger *slog.Logger
 }

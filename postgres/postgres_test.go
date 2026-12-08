@@ -363,3 +363,31 @@ func TestSchemaNamedLikeRoleWarns(t *testing.T) {
 		t.Fatalf("other schema warned: %q, %v", res.Warnings, err)
 	}
 }
+
+// With the history in the application's own schema, the application's tables
+// there count, Runway's own don't.
+func TestUntrackedDatabaseInHistorySchema(t *testing.T) {
+	ctx := context.Background()
+	conn := connect(t, freshDB(t))
+	d := postgres.New(conn, postgres.HistorySchema("public"))
+	// Runway's tables alone (a run that failed early, say) aren't "tables".
+	if err := d.CreateTables(ctx, func(string) {}); err != nil {
+		t.Fatal(err)
+	}
+	if tables, err := d.Tables(ctx); err != nil || len(tables) != 0 {
+		t.Fatalf("tables = %v, %v; want none", tables, err)
+	}
+	if _, err := conn.Exec(ctx, "CREATE TABLE public.legacy (id INTEGER); CREATE SCHEMA off_path; CREATE TABLE off_path.hidden (id INTEGER)"); err != nil {
+		t.Fatal(err)
+	}
+	_, err := applyCore(t, d)
+	var u *runway.UntrackedDatabaseError
+	if !errors.As(err, &u) || strings.Join(u.Tables, ",") != "legacy" {
+		t.Fatalf("got %v; want UntrackedDatabase naming only legacy", err)
+	}
+	res, err := runway.New(d, runway.Options{Logger: quiet(), AllowExistingTables: true}).
+		Apply(ctx, []*runway.Package{load(t, "apply_and_reapply", "core")})
+	if err != nil || len(res.Applied) != 3 {
+		t.Fatalf("with AllowExistingTables: %v, %v", res, err)
+	}
+}

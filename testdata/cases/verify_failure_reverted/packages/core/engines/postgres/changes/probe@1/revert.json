@@ -1,0 +1,11 @@
+{
+  "steps": [
+    {
+      "sql": "DROP TABLE probe",
+      "source": {
+        "file": "changes/probe/revert.sql",
+        "line": 1
+      }
+    }
+  ]
+}

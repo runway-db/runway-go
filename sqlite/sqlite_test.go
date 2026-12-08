@@ -137,3 +137,27 @@ func TestCopyOutsideTransaction(t *testing.T) {
 		t.Fatalf("rows = %d, %v; want 2", n, err)
 	}
 }
+
+// UntrackedDatabase names a few tables, not every one, and never SQLite's
+// or Runway's own.
+func TestUntrackedDatabaseNamesAFew(t *testing.T) {
+	ctx := context.Background()
+	_, conn := open(t)
+	for _, name := range []string{"a", "b", "c", "d", "e", "f", "g"} {
+		if _, err := conn.ExecContext(ctx, "CREATE TABLE "+name+" (id INTEGER PRIMARY KEY AUTOINCREMENT)"); err != nil { // AUTOINCREMENT creates sqlite_sequence
+			t.Fatal(err)
+		}
+	}
+	core, err := runway.Load(os.DirFS("../testdata/cases/apply_and_reapply/packages/core"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, err = runway.New(sqlite.New(conn), runway.Options{Logger: quiet()}).Apply(ctx, []*runway.Package{core})
+	var u *runway.UntrackedDatabaseError
+	if !errors.As(err, &u) || strings.Join(u.Tables, ",") != "a,b,c,d,e" || u.More != 2 {
+		t.Fatalf("got %v (%+v)", err, u)
+	}
+	if !strings.Contains(err.Error(), "(a, b, c, d, e and 2 more)") {
+		t.Errorf("message: %v", err)
+	}
+}

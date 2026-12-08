@@ -155,6 +155,9 @@ func (m *Migrator) apply(ctx context.Context, pkgs []*Package, target *Target) (
 			err = rerr
 		}
 	}()
+	if err := m.checkUntracked(ctx, r); err != nil {
+		return res, err
+	}
 
 	pending := r.unapplied(target)
 	for _, p := range pending {
@@ -209,18 +212,36 @@ func (m *Migrator) runEntry(ctx context.Context, p *pendingEntry) (time.Duration
 	}
 	start := time.Now()
 	var runErr error
+	recorded := "" // the error to record, if not runErr's message
 	if p.e.Type == EntryChange {
 		m.log.Info("applying change", "package", p.ep.pkg.Name, "change", p.e.EntryRef.String())
 		runErr = m.runScript(ctx, p.ep, p.e, ScriptDeploy, p.e.deploy)
 		if runErr == nil && p.e.verify != nil {
-			runErr = m.runScript(ctx, p.ep, p.e, ScriptVerify, p.e.verify)
+			if verr := m.runScript(ctx, p.ep, p.e, ScriptVerify, p.e.verify); verr != nil {
+				// The deploy has committed: undo it, so the next run can
+				// deploy the change again.
+				m.rollback(ctx)
+				runErr = verr
+				if !p.e.hasRevert {
+					return m.unverified(ctx, p, start, &UnverifiedDeployError{Package: p.ep.pkg.Name, Change: p.e.EntryRef, Verify: verr})
+				}
+				m.log.Warn("verify failed after deploy; reverting", "package", p.ep.pkg.Name, "change", p.e.EntryRef.String(), "error", verr)
+				if rerr := m.runScript(ctx, p.ep, p.e, ScriptRevert, p.e.revert); rerr != nil {
+					m.rollback(ctx)
+					return m.unverified(ctx, p, start, &UnverifiedDeployError{Package: p.ep.pkg.Name, Change: p.e.EntryRef, Verify: verr, Revert: rerr})
+				}
+				recorded = verr.Error() + "; the deploy was reverted"
+			}
 		}
 	}
 	d := time.Since(start)
 	if runErr != nil {
 		m.rollback(ctx)
+		if recorded == "" {
+			recorded = runErr.Error()
+		}
 		if _, err := m.db.Exec(ctx, `UPDATE _runway_history SET status = 'failed', finished_at = CURRENT_TIMESTAMP, execution_time_ms = ?, error = ? WHERE id = ?`,
-			d.Milliseconds(), runErr.Error(), p.row); err != nil {
+			d.Milliseconds(), recorded, p.row); err != nil {
 			return d, errors.Join(runErr, fmt.Errorf("runway: recording failure: %w", err))
 		}
 		return d, runErr
@@ -230,6 +251,38 @@ func (m *Migrator) runEntry(ctx context.Context, p *pendingEntry) (time.Duration
 		return d, err
 	}
 	return d, nil
+}
+
+// checkUntracked refuses a database with tables but no history, unless
+// AllowExistingTables is set. Baseline doesn't check: it's how such a
+// database gets its history.
+func (m *Migrator) checkUntracked(ctx context.Context, r *run) error {
+	if m.opts.AllowExistingTables || len(r.history) > 0 {
+		return nil
+	}
+	tables, err := m.db.Tables(ctx)
+	if err != nil {
+		return fmt.Errorf("runway: listing tables: %w", err)
+	}
+	if len(tables) == 0 {
+		return nil
+	}
+	const show = 5
+	if len(tables) > show {
+		return &UntrackedDatabaseError{Tables: tables[:show], More: len(tables) - show}
+	}
+	return &UntrackedDatabaseError{Tables: tables}
+}
+
+// unverified leaves a deployed change whose verify failed, and which
+// couldn't be reverted, in status 'running' for `runway resolve`.
+func (m *Migrator) unverified(ctx context.Context, p *pendingEntry, start time.Time, uerr *UnverifiedDeployError) (time.Duration, error) {
+	d := time.Since(start)
+	if _, err := m.db.Exec(ctx, `UPDATE _runway_history SET status = 'running', finished_at = CURRENT_TIMESTAMP, execution_time_ms = ?, error = ? WHERE id = ?`,
+		d.Milliseconds(), uerr.Error(), p.row); err != nil {
+		return d, errors.Join(uerr, fmt.Errorf("runway: recording failure: %w", err))
+	}
+	return d, uerr
 }
 
 // reverify runs the verify steps of every applied verify_after change.

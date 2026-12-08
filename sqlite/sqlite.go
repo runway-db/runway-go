@@ -226,3 +226,27 @@ FROM _runway_lock WHERE id = 1`).Scan(&o.Host, &o.PID, &o.Runner, &o.AcquiredAt,
 	o.HeartbeatAge = time.Duration(age) * time.Second
 	return &o, nil
 }
+
+// Tables lists every table but SQLite's own (sqlite_*) and Runway's.
+func (d *Driver) Tables(ctx context.Context) ([]string, error) {
+	return queryStrings(ctx, d.conn, `SELECT name FROM sqlite_master
+WHERE type = 'table' AND name NOT LIKE 'sqlite\_%' ESCAPE '\' AND name NOT IN ('_runway_history', '_runway_lock')
+ORDER BY name`)
+}
+
+func queryStrings(ctx context.Context, conn *sql.Conn, q string) ([]string, error) {
+	rows, err := conn.QueryContext(ctx, q)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var out []string
+	for rows.Next() {
+		var s string
+		if err := rows.Scan(&s); err != nil {
+			return nil, err
+		}
+		out = append(out, s)
+	}
+	return out, rows.Err()
+}

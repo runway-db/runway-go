@@ -1,0 +1,25 @@
+{
+  "steps": [
+    {
+      "sql": "BEGIN",
+      "source": {
+        "file": "changes/probe/deploy.sql",
+        "line": 1
+      }
+    },
+    {
+      "sql": "CREATE TABLE probe (id INTEGER PRIMARY KEY)",
+      "source": {
+        "file": "changes/probe/deploy.sql",
+        "line": 2
+      }
+    },
+    {
+      "sql": "COMMIT",
+      "source": {
+        "file": "changes/probe/deploy.sql",
+        "line": 3
+      }
+    }
+  ]
+}

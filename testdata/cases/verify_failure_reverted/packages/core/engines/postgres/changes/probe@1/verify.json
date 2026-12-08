@@ -1,0 +1,11 @@
+{
+  "steps": [
+    {
+      "sql": "SELECT id FROM marker WHERE 1 = 0",
+      "source": {
+        "file": "changes/probe/verify.sql",
+        "line": 1
+      }
+    }
+  ]
+}

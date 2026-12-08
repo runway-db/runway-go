@@ -1,0 +1,27 @@
+{
+  "engines": ["postgres", "sqlite"],
+  "runs": [
+    { "op": "sql", "sql": ["CREATE TABLE legacy (id INTEGER)"] },
+    {
+      "op": "apply",
+      "packages": ["core"],
+      "expect": { "error": "UntrackedDatabase", "history": [] }
+    },
+    {
+      "op": "apply",
+      "packages": ["core"],
+      "options": { "allow_existing_tables": true },
+      "expect": {
+        "result": "ok",
+        "history": [
+          { "package": "core", "name": "create_users", "revision": 1, "type": "change", "status": "success" }
+        ]
+      }
+    },
+    {
+      "op": "apply",
+      "packages": ["core"],
+      "expect": { "result": "ok" }
+    }
+  ]
+}

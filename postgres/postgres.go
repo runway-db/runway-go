@@ -305,3 +305,20 @@ FROM _runway_lock WHERE id = 1`)).Scan(&o.Host, &o.PID, &o.Runner, &o.AcquiredAt
 	o.HeartbeatAge = time.Duration(age * float64(time.Second))
 	return &o, nil
 }
+
+// Tables lists every table in a schema on the search path, except Runway's
+// two in the history schema. Other tables in the history schema count: the
+// history may share a schema with the application's tables. Tables not in
+// the current schema are qualified with their schema.
+func (d *Driver) Tables(ctx context.Context) ([]string, error) {
+	rows, err := d.conn.Query(ctx, `SELECT CASE WHEN table_schema = current_schema() THEN table_name
+            ELSE table_schema || '.' || table_name END
+FROM information_schema.tables
+WHERE table_schema = ANY (current_schemas(false))
+  AND NOT (table_schema = $1 AND table_name IN ('_runway_history', '_runway_lock'))
+ORDER BY 1`, d.schema)
+	if err != nil {
+		return nil, err
+	}
+	return pgx.CollectRows(rows, pgx.RowTo[string])
+}

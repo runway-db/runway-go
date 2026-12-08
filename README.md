@@ -95,7 +95,8 @@ With a `pgxpool.Pool`, acquire a connection and pass `poolConn.Conn()`. With `da
 - **Takes a lock**, so two instances starting at once don't both migrate. A second one waits (up to `LockTimeout`), then fails with `ErrLockHeld`, naming the holder.
 - **Records history** in `_runway_history`, which `runway status` reads too.
 - **Refuses to run on a mismatch.** If an applied change was edited since (`ErrHashMismatch`), if the database has changes the package doesn't (`ErrDatabaseAhead`), or if a run was interrupted (`ErrResolveRequired`), nothing runs. You see why before anything is touched.
-- **Verifies.** After deploying, it re-runs the verify scripts of the newest changes to catch one change breaking another.
+- **Refuses a database it doesn't know.** If there's no history but the database already has tables, it was probably migrated by another tool: applying would run every change again. Apply stops with `ErrUntrackedDatabase`, naming some of the tables. Use `Baseline` for such a database, or set `AllowExistingTables`.
+- **Verifies.** Each change's verify script runs right after its deploy. If it fails, the change is reverted (with its revert script) and recorded as failed, so the next run deploys it again from scratch. If it can't be reverted, the run stops with `ErrUnverifiedDeploy` and later runs refuse to start until someone checks the database and runs `runway resolve`. After the run, the verify scripts of the newest changes run again, to catch one change breaking another.
 
 ## Operations
 
@@ -133,6 +134,7 @@ runway.Options{
 | `DevPackagePolicy` | `DevPackageWarn` | What to do with a development build (one built without `--release`) on a database that already has a released plan: `DevPackageWarn`, `DevPackageRefuse`, or `DevPackageAllow`. |
 | `VerifyFailurePolicy` | `VerifyWarn` | Re-verifying after a run only warns by default (the changes stay applied). `VerifyError` returns `ErrVerifyFailed`. |
 | `Vars` | none | Values for run-time variables (see below). |
+| `AllowExistingTables` | `false` | Apply even though history is empty and the database already has tables. |
 | `SkipBaselineVerify` | `false` | `Baseline` verifies the database before recording anything, unless set. |
 | `VerifyStatementTimeout` | 30 seconds | On Postgres, `statement_timeout` and `lock_timeout` while re-verifying. |
 | `Runner` | `runway-go/<version>` | Recorded in history and in the lock. |

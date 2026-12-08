@@ -1,0 +1,26 @@
+{
+  "engines": ["postgres", "sqlite"],
+  "runs": [
+    {
+      "op": "apply",
+      "packages": ["core"],
+      "expect": {
+        "error": "UnverifiedDeploy",
+        "history": [
+          { "package": "core", "name": "probe", "revision": 1, "type": "change", "status": "running" }
+        ]
+      }
+    },
+    { "op": "sql", "sql": ["CREATE TABLE marker (id INTEGER)"] },
+    {
+      "op": "apply",
+      "packages": ["core"],
+      "expect": {
+        "error": "ResolveRequired",
+        "history": [
+          { "package": "core", "name": "probe", "revision": 1, "type": "change", "status": "running" }
+        ]
+      }
+    }
+  ]
+}

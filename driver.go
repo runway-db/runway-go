@@ -37,6 +37,12 @@ type Driver interface {
 	// Quoter quotes run-time variable values for this engine.
 	Quoter
 
+	// Tables lists the database's tables, sorted, other than Runway's own:
+	// on SQLite every table but sqlite_* ones; on Postgres every table in a
+	// schema on the search path. Apply uses it to refuse a database with
+	// tables but no history (UntrackedDatabase).
+	Tables(ctx context.Context) ([]string, error)
+
 	// CreateTables creates _runway_history and _runway_lock if needed. warn
 	// reports a non-fatal problem (it ends up in Result.Warnings).
 	CreateTables(ctx context.Context, warn func(string)) error
