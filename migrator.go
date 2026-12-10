@@ -18,7 +18,7 @@ import (
 )
 
 // Version is this library's version, recorded in history via the default Runner.
-const Version = "0.1.0-dev"
+const Version = "0.1.0-dev" // x-release-please-version
 
 // DevPackagePolicy says what to do when a development package (release:
 // false) heads to a database that already has a plan applied.
